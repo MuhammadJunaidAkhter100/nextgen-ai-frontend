@@ -1,0 +1,736 @@
+.MuiBox-root {
+    /* background: #333333!important; */
+  }
+  .dndflow {
+    flex-direction: column;
+    display: flex;
+    flex-grow: 1;
+    /* height: 100%; */
+    height: calc(100vh - 212px);
+  }
+  
+  .iconTitle {
+    display: none;
+  }
+  
+  .workflow-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .dndflow aside {
+    border-right: 1px solid #eee;
+    padding: 15px 10px;
+    font-size: 12px;
+    background: #fcfcfc;
+  }
+  
+  .dndflow .node-selection-menu {
+    position: absolute;
+    right: -300px;
+    z-index: 10;
+    transition: .3s ease all;
+    max-height: calc(100vh - 212px);
+  }
+  
+  .dndflow .showMenu aside {
+    right: 0;
+  }
+  
+  .add-node {
+    display: block;
+    cursor: pointer;
+    padding: 4px 8px;
+    font-size: 16px;
+    background-color: #fff;
+  }
+  
+  .dndflow aside .description {
+    margin-bottom: 10px;
+    color: black;
+  }
+  
+  .node-selection-menu {
+    /* position: fixed;
+    left: 300px; */
+  }
+  
+  .dndflow .dndnode {
+    /* height: 20px; */
+    padding: 4px;
+    /* border: 1px solid #1a192b; */
+    border-radius: 2px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: grab;
+    z-index: 1000;
+    color: #818181;
+  
+    height: 35px;
+    border-radius: 0;
+    justify-content: start;
+    border: 1px solid #cdcdcd;
+    padding: 10px;
+  }
+  
+  .draggable {
+      -webkit-user-drag: auto!important; /* Safari */
+      -khtml-user-drag: auto!important; /* Konqueror */
+      -moz-user-select: auto!important; /* Firefox */
+      -ms-user-select: auto!important; /* Internet Explorer/Edge */
+      user-select: auto!important;
+  }
+  
+  .notdraggable {
+    -webkit-user-drag: none; /* Safari */
+    -khtml-user-drag: none; /* Konqueror */
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none;
+  }
+  
+  .dndflow .dndnode.input {
+    border-color: #0041d0;
+  }
+  
+  .dndflow .dndnode.output {
+    border-color: #ff0072;
+  }
+  
+  .dndflow .selectorNode {
+    /* border: 1px solid #777; */
+  }
+  
+  .dndflow .reactflow-wrapper {
+    flex-grow: 1;
+    height: 100%;
+  }
+  
+  .dndflow .selectall {
+    margin-top: 10px;
+  }
+  
+  @media screen and (min-width: 768px) {
+    .dndflow {
+    flex-direction: row;
+    }
+  
+    .dndflow aside {
+      width: 270px;
+      max-width: 350px;
+      max-height: 100vh;
+      overflow: auto;
+    }
+  }
+  
+  
+  #node {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 3.5rem;
+      width: 6rem;
+      border: 1px solid black;
+      border-radius: 5px;
+      background-color: white;
+      font-family: sans-serif;
+      font-size: 9px;
+  }
+  #header {
+      flex: 0 1 auto;
+      height: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      border-bottom: 1px solid black;
+      background-color: #f0f0f0;
+      overflow: hidden;
+      border-top-right-radius: 5px;
+      border-top-left-radius: 5px;
+  }
+  
+  #body {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex: 1 1 auto;
+      width: 100%;
+  }
+  #inputs {
+      flex: 0 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      height: 100%;
+  }
+  #inputs input {
+      margin-bottom: 7px;
+  }
+  #outputs {
+      flex: 0 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      height: 100%;
+      padding-right: 5px;
+  }
+  label {
+      line-height: 15px;
+      vertical-align: middle;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 15px;
+  }
+  label:hover {
+      cursor: pointer;
+  }
+  .exec {
+      background-color: #f0f0f0;
+      height: fit-content;
+      width: fit-content;
+  }
+  
+  
+  /* 
+  dynamic node menu css
+  */
+  .header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    font-size: 14px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: black;
+    color: white;
+  }
+  .editheader {
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    padding: 8px;
+    padding-top: 0;
+    padding-left: 0;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    /* background-color: black; */
+    color: #000;
+  }
+  .editbody {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    background-color: rgb(255,255,255); /* 124, 124, 124 */
+    flex: auto;
+  }
+  .nodeItem {
+    height: 25px;
+  }
+  .summary {
+    font-size: 14px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(82, 82, 82);
+    padding: 6px;
+    cursor: pointer;
+    border-bottom: 1px solid rgb(161, 161, 161);
+  }
+  .nodes {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .node {
+    background-color: purple;
+  }
+  
+  #box
+  {
+    width:200px;
+    height:200px;
+    background-color:red;
+    -webkit-transition:300ms linear;
+    -moz-transition:300ms linear;
+    -o-transition:300ms linear;
+    -ms-transition:300ms linear;
+    transition:300ms linear;
+  }
+  
+  .edit-field {
+    color: #000;
+  }
+  
+  /* // https://bugs.chromium.org/p/chromium/issues/detail?id=1395394#c3
+  //https://codepen.io/yisi/pen/RwBzqGE */
+  :root {
+    --time: 1s;
+  }
+  @keyframes show {
+    0% {
+    opacity: 0;
+    /*width: 0px; /* changed here */
+    }
+  }
+  
+  @keyframes hide {
+    0% {
+    display: block;
+    width: 350px; /* changed here */
+    opacity: 1;
+    padding: 15px 10px;
+    }
+    100% {
+    /* display: block; */
+    opacity: 0;
+    display: none;
+    width: 0px; /* changed here */
+    padding: 0;
+    }
+  }
+  
+  .react-flow__node-selectorNode {
+    font-size: 12px;
+    background: #eee;
+    border: 1px solid #555;
+    border-radius: 5px;
+    text-align: center;
+  }
+  
+  .react-flow__node {
+    /* background-color: rgb(66, 66, 66); */
+    /* background: linear-gradient(to bottom, rgb(59 130 246), rgb(98 103 241)); */
+    background-color: #fff;
+    border: 1px solid #BDC7F2;
+    border-radius: 15px;
+    color: #ffffff;
+    width: 300px;
+    /* height: 150px; */
+    padding: 0;
+  }
+  
+  .react-flow__node .react-flow__handle-left {
+    background-color: #34C759;
+    border: 1px solid #fff !important;
+  }
+  
+  .react-flow__node .react-flow__handle-right {
+    background-color: #007AFF;
+    border: 1px solid #fff !important;
+  }
+  
+  .react-flow__handle {
+    width: 14px;
+    height: 14px !important;
+    border-radius: 10px !important;
+  }
+  
+  /* .react-flow__node-start {
+    background-color: red;
+  }
+  
+  .react-flow__node-aiprompt {
+    background-color: rgb(65, 65, 167);
+  }
+  
+  .react-flow__node-speak {
+    background-color: rgb(18, 112, 50);
+  }
+  
+  .react-flow__node-speakandtransfer {
+    background-color: rgb(84, 172, 142);
+  }
+  
+  .react-flow__node-send_dtmf {
+    background-color: rgb(124, 172, 84);
+  }
+  
+  .react-flow__node-askquestion {
+    background-color: rgb(112, 18, 54);
+  }
+  
+  .react-flow__node-pure {
+    background-color: rgb(43, 135, 197);
+  }
+  
+  .react-flow__node-subprocess {
+    background-color: rgb(107, 103, 163);
+  }
+  
+  .react-flow__node-transfer {
+    background-color: rgb(218, 165, 52);
+  }
+  
+  .react-flow__node-smarttransfer {
+    background-color: rgb(224, 172, 103);
+  } */
+  
+  .react-flow__node div {
+    padding: 0;
+    /* border: none !important; */
+  }
+  
+  .react-flow__controls {
+    background-color: #f7f7f7 !important;
+    bottom: 35px;
+    left: 35px;
+    padding: 4px;
+  }
+  
+  .react-flow__controls-button {
+    margin-bottom: 8px;
+  }
+  
+  .node-actions {
+    display: flex;
+    flex-direction: row;
+    /* justify-content: center; */
+    align-items: center;
+    position: relative;
+    /* gap: 12px; */
+  }
+  
+  .node-data-connectors {
+    display: flex;
+    flex-direction: column;
+    width: 70px;
+    height: 155px;
+    align-items: center;
+    justify-content: space-between;
+    border-right: 1px solid rgb(224, 224, 224);
+  }
+  
+  .node-data-connectors.alt-connectors {
+    height: 108px;
+  }
+  
+  .node-data-connectors span {
+    width: 100%;
+    border-bottom: 1px solid rgb(224, 224, 224);
+    text-align: center;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .node-label-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  
+  .node-actions.add-node {
+    position: absolute;
+    background-color: #d6e8ff;
+    border: 1px solid #BDC7F2;
+    border-radius: 15px;
+    color: #ffffff;
+    width: 300px;
+    padding: 0;
+    bottom: -100px;
+  }
+  
+  .node-actions.add-node:after {
+    content: '';
+    position: absolute;
+    height: 99px;
+    width: 2px;
+    background-color: #3f51b5;
+    left: 50%;
+    top: -38px;
+    z-index: -1;
+  }
+  
+  .node-selection-exit {
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 400;
+  }
+  
+  .react-flow__background {
+    background-color: #F2F4F7;
+  }
+  
+  .react-flow__background circle {
+    fill: #555555;
+  }
+  
+  .react-flow__edges .react-flow__edge-path {
+    stroke-width: 2px;
+    stroke: #808080;
+  }
+  
+  .react-flow__edges.react-flow__connectionline path {
+    stroke: #555555 !important;
+    stroke-width: 2px;
+  }
+  
+  .react-flow__edges .react-flow__edge.selected .react-flow__edge-path {
+    stroke: #bfc9f6 !important;
+    stroke-width: 3px;
+  }
+  
+  .node-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-bottom: 12px; 
+    height: 61px;
+    border-radius: 15px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    /* background-color: #fff; */
+    border-bottom: 1px solid rgb(224, 224, 224);
+    color: #3b3b3b;
+    padding: 8p;
+  }
+  
+  .node-icon-title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .node-label span:first-child{
+    margin-left: 20px;
+  }
+  
+  .node-label span:last-child{
+    margin-right: 20px;
+  }
+  
+  .node-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #BFC9F5;
+  }
+  
+  .node-label-title {
+    font-weight: 600;
+    color: #3f51b5;
+  }
+  
+  .node-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+  }
+  
+  .node-buttons button {
+    /* background: linear-gradient(to bottom, rgb(42 95 234), rgb(77 72 230)); */
+    background-color: #fff;
+    color: #000;
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 80px;
+    padding: 8px;
+    width: 100%;
+    /* border-radius: 0; */
+    border-bottom: 1px solid rgb(224, 224, 224);
+    height: 47px;
+  }
+  
+  .node-buttons button:last-child {
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+  }
+  
+  .node-buttons input, .node-buttons textarea {
+    max-width: 150px;
+    margin: 0 auto;
+    height: 37px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+  
+  .node-buttons textarea {
+    max-width: 278px;
+    width: 90%;
+  }
+  
+  .card {
+    background-color: transparent !important;
+    border-radius: 10px;
+    color: white;
+    padding: 20px;
+    /* margin: 10px 0; */
+    position: relative;
+  }
+  
+  /* .card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    background: #ff4b5c; // Change this color to the desired border color
+    border-radius: 0 10px 10px 0;
+  } */
+  
+  .card .status {
+    background: #ff4b5c; /* Change this color to the desired status background color */
+    border-radius: 5px;
+    padding: 5px 10px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+  }
+  
+  .card .status-booked {
+    background: #00bcd4;
+  }
+  
+  .card .status-failed {
+    background: #f44336;
+  }
+  
+  .card .status-true {
+    background: #4caf50;
+  }
+  
+  .card .status-spoke {
+    background: #2196f3;
+  }
+  
+  .card .status-done {
+    background: #8bc34a;
+  }
+  
+  /* textarea {
+    outline: none;
+    border: none;
+    background-color: rgb(236, 236, 236);
+    padding: 8px;
+    border-radius: 8px;
+    max-width: 100%;
+    margin-bottom: 8px;
+    max-width: 175px;
+  } */
+  
+  input {
+    border-radius: 5px;
+    margin-bottom: 8px;
+    box-shadow: none;
+    outline: none;
+    width: 100%;
+    padding: 4px;
+  }
+  
+  aside#dialog {
+    border: none;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    margin-left: 8px;
+    padding-top: 0;
+    /* position: fixed;
+    right: 0; */
+  }
+  
+  /* aside#dialog input, aside#dialog textarea {
+    width: 100%;
+    max-width: 100%;
+    background-color: #fff;
+    border: 1px solid rgb(182, 182, 182);
+  } */
+  
+  #dialog .section {
+    background-color: transparent;
+  }
+  
+  .section {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(82, 82, 82);
+    color: white;
+    overflow: hidden;
+    padding: 5px;
+  }
+  
+  .highlightoutlinerow {
+    /* border: 2px solid #ffffff; */
+    /* background-color: rgb(44, 44, 44); */
+    padding: 10px;
+    z-index: 99;
+    border-radius: 15px;
+  }
+  
+  #dialog.open {
+    animation: show var(--time, 1s);
+    opacity: 1;
+    width: 350px !important;
+  }
+  
+  #dialog.hide {
+    animation: hide var(--time, 1s);
+  }
+  
+  #dialog {
+    /* padding: 0px; */
+    width: 0px;
+    /* background-color: #fff;
+    border: 1px solid #999;
+    padding: 1em;
+    margin-top: 20px;
+    width: fit-content;
+    height: 130px;
+    border-radius: 6px; */
+  }
+  
+  button {
+    font-size: 16px;
+    padding: 0.2em 0.8em;
+  }
+  
+  /* // 如果支持离散过渡，则不需要 animation hide */
+  @supports (transition-behavior: allow-discrete) {
+    #dialog {
+    opacity: 0;
+    transition: opacity var(--time, 0.5s), display var(--time, 0.5s) width var(--time, 0.5s);
+    transition-behavior: allow-discrete; /* 为 display 属性开启离散动画 */
+    }
+  
+    #dialog.hide {
+    /* animation: none; */
+    }
+  }
+  
+  .parent {
+    display: flex;
+    align-items: center;
+    width: 90%;
+    margin: 10px;
+    flex-direction: column;
+  }
+  
+  .parent * {
+    width: 100%;
+  }
+  
+  .parent input {
+    min-width: 75px;
+    flex-shrink: 2.25;
+  }
+  
+  .outlinerow {
+    /* border: 1px solid #777; */
+    padding: 10px;
+  }
+  

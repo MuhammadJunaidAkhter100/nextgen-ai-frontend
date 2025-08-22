@@ -1,0 +1,3 @@
+/* .reactflowportal {height:80%} */
+.reactflowportal {height: calc(65vh);}
+.react-flow__attribution{display:none!important;}

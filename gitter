@@ -1,0 +1,16 @@
+#!/bin/zsh
+
+# Check if a commit message is provided as a parameter
+if [ $# -eq 0 ]; then
+	echo "No commit message provided"
+	exit 1
+fi
+
+# Assign the first parameter to the commit_message variable
+commit_message=$1
+
+cd ..
+git add .
+git commit -m "$commit_message"
+git push
+cd frontend-new

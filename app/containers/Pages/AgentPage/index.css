@@ -1,0 +1,41 @@
+/* .MuiSvgIcon-root {
+  filter: brightness(150%);
+  fill: 'white',
+} */
+/* Target all SVG elements and apply styles to lighten them for dark mode */
+svg {
+	fill: #cccccc; /* Light gray fill color */
+	/* stroke: #ffffff; /* White stroke color */
+}
+input[name="agentName"] {
+	color:white!important;
+}
+input[name="phoneNumber"] {
+	color:white!important;
+}
+input[name="email"] {
+	color:white!important;
+}
+input[name="state"] {
+	color:white!important;
+}
+.MuiPaper-root .MuiList-root .MuiMenuItem-root {
+	color:white!important;
+	background: rgba(65, 65, 65, 1)!important;
+}
+div[role="combobox"][aria-expanded="false"] {
+/* div.MuiSelect-select[aria-controls=":r1q:"][aria-expanded="false"]{ */
+	color:white!important;
+}
+
+/* Optional: Targeting nested paths within SVG to ensure consistent color */
+/* svg path {
+	fill: #cccccc; 
+	stroke: #ffffff;
+} */
+
+/* Optional: Targeting nested shapes within SVG (like circles, rects) */
+/* svg circle, svg rect, svg line, svg polyline, svg polygon, svg text {
+	fill: #cccccc;
+	stroke: #ffffff;
+} */
